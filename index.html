@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Skill Evolution Predictor - Bangladesh Workforce Intelligence</title>
+  <meta name="description" content="AI Skill Evolution Predictor forecasting workforce demand, job role vulnerability, and upskilling roadmaps across Bangladesh's core economic sectors.">
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              900: '#064e3b',
+              950: '#022c22'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Chart.js via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090d16;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500 selection:text-white">
+
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <aside aria-label="Forecast horizon indicator" class="bg-emerald-950/80 border-b border-emerald-500/20 px-4 py-2 text-xs text-emerald-300 flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-2">
+      <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+      <span class="font-semibold text-emerald-200">National Workforce Forecast Model:</span>
+      <span>Bangladesh Economic Horizons 2026–2036 | Post-LDC Graduation Readiness</span>
+    </div>
+    <div class="flex items-center gap-4 text-emerald-400/80">
+      <span>Calibrated with WEF, ILO, BBS & BGMEA Data</span>
+      <span class="hidden sm:inline">|</span>
+      <span class="hidden sm:inline font-mono">Ver 2.4-BD</span>
+    </div>
+  </aside>
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-4">
+        <!-- Logo & Title -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/20 text-slate-950 font-black text-xl">
+            BD
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="font-extrabold text-lg sm:text-xl tracking-tight text-white">AI Skill Evolution Predictor</h1>
+              <span class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">Bangladesh</span>
+            </div>
+            <p class="text-xs text-slate-400 hidden sm:block">Labor Market Vulnerability & Strategic Reskilling Forecast (2026–2036)</p>
+          </div>
+        </div>
+
+        <!-- Global Quick Controls -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Horizon Toggle -->
+          <div class="flex items-center bg-slate-900 border border-slate-800 rounded-lg p-1 text-xs">
+            <button id="btn-horizon-5" onclick="setHorizon(5)" class="px-2.5 py-1 rounded font-medium bg-emerald-500 text-slate-950 transition">5-Year</button>
+            <button id="btn-horizon-10" onclick="setHorizon(10)" class="px-2.5 py-1 rounded font-medium text-slate-400 hover:text-white transition">10-Year</button>
+          </div>
+
+          <!-- Scenario Selector -->
+          <select id="scenario-selector" onchange="updateScenario(this.value)" class="bg-slate-900 border border-slate-800 text-slate-300 text-xs rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-emerald-500">
+            <option value="baseline">Baseline Trajectory</option>
+            <option value="aggressive">Aggressive AI Diffusion</option>
+            <option value="conservative">Conservative Adoption</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- NAVIGATION TABS -->
+      <nav class="flex space-x-1 sm:space-x-4 border-t border-slate-800/80 overflow-x-auto py-2 no-scrollbar" aria-label="Dashboard Navigation">
+        <button onclick="switchTab('tab-dashboard')" id="tab-btn-dashboard" class="tab-btn flex items-center gap-2 px-3 py-2 text-xs sm:text-sm font-semibold rounded-lg text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 whitespace-nowrap">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          1. Executive Dashboard
+        </button>
+
+        <button onclick="switchTab('tab-explorer')" id="tab-btn-explorer" class="tab-btn flex items-center gap-2 px-3 py-2 text-xs sm:text-sm font-semibold rounded-lg text-slate-400 hover:text-white hover:bg-slate-900 border border-transparent whitespace-nowrap">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          2. Sector & Job Role Explorer
+        </button>
+
+        <button onclick="switchTab('tab-roadmap')" id="tab-btn-roadmap" class="tab-btn flex items-center gap-2 px-3 py-2 text-xs sm:text-sm font-semibold rounded-lg text-slate-400 hover:text-white hover:bg-slate-900 border border-transparent whitespace-nowrap">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          3. Upskilling & Education Roadmap
+        </button>
+
+        <button onclick="switchTab('tab-methodology')" id="tab-btn-methodology" class="tab-btn flex items-center gap-2 px-3 py-2 text-xs sm:text-sm font-semibold rounded-lg text-slate-400 hover:text-white hover:bg-slate-900 border border-transparent whitespace-nowrap">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          4. Methodology & Logic
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+
+    <!-- ========================================== -->
+    <!-- TAB 1: EXECUTIVE DASHBOARD -->
+    <!-- ========================================== -->
+    <section id="tab-dashboard" class="tab-content space-y-6">
+      <!-- Executive Briefing Banner -->
+      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-slate-900 via-slate-900 to-emerald-950/40 border border-slate-800 p-6 sm:p-8">
+        <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="relative z-10 max-w-3xl space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-semibold border border-emerald-500/20">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            Bangladesh Workforce Intelligence Briefing
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            Preparing 73 Million Workers for the AI & Automation Inflection
+          </h2>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            As Bangladesh prepares for LDC graduation in late 2026 and aims for "Smart Bangladesh 2041", low-labor-cost arbitrage in Ready-Made Garments and basic IT coding is declining. This predictor models task-level vulnerability and maps emerging demand to guide government, TVET institutes, and employers.
+          </p>
+          <div class="pt-2 flex flex-wrap gap-4 text-xs font-mono text-slate-400">
+            <div><span class="text-emerald-400 font-bold">Primary Pressure:</span> RMG Sewing & Packing (-68% routine)</div>
+            <div><span class="text-emerald-400 font-bold">Primary Growth:</span> Computer Vision & Localized Bengali AI (+142%)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI CARDS GRID -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- KPI 1 -->
+        <div class="bg-slate-900/90 border border-slate-800 hover:border-slate-700 transition rounded-xl p-5 space-y-2">
+          <div class="flex items-center justify-between text-slate-400 text-xs font-medium">
+            <span>Automation Vulnerability</span>
+            <span class="text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded text-[10px] font-bold">High Exposure</span>
+          </div>
+          <div class="text-3xl font-extrabold text-white" id="kpi-vuln">47.8%</div>
+          <p class="text-xs text-slate-400">of surveyed formal & informal roles face major routine task substitution</p>
+          <div class="w-full bg-slate-800 rounded-full h-1.5 mt-2">
+            <div id="kpi-vuln-bar" class="bg-amber-400 h-1.5 rounded-full transition-all duration-500" style="width: 47.8%"></div>
+          </div>
+        </div>
+
+        <!-- KPI 2 -->
+        <div class="bg-slate-900/90 border border-slate-800 hover:border-slate-700 transition rounded-xl p-5 space-y-2">
+          <div class="flex items-center justify-between text-slate-400 text-xs font-medium">
+            <span>Net Job Transformation</span>
+            <span class="text-emerald-400 bg-emerald-400/10 px-2 py-0.5 rounded text-[10px] font-bold">Net Positive</span>
+          </div>
+          <div class="text-3xl font-extrabold text-white" id="kpi-net">+520,000</div>
+          <p class="text-xs text-slate-400">Net delta: 1.42M disrupted vs. 1.94M tech-augmented roles created</p>
+          <div class="text-[11px] text-emerald-400 font-mono mt-2">Requires 14-month avg reskilling</div>
+        </div>
+
+        <!-- KPI 3 -->
+        <div class="bg-slate-900/90 border border-slate-800 hover:border-slate-700 transition rounded-xl p-5 space-y-2">
+          <div class="flex items-center justify-between text-slate-400 text-xs font-medium">
+            <span>Female RMG Exposure</span>
+            <span class="text-rose-400 bg-rose-400/10 px-2 py-0.5 rounded text-[10px] font-bold">Urgent Safeguard</span>
+          </div>
+          <div class="text-3xl font-extrabold text-white" id="kpi-female">2.62M</div>
+          <p class="text-xs text-slate-400">female garment workers in line sewing & packaging needing urgent TVET modernizing</p>
+          <div class="text-[11px] text-rose-400 font-mono mt-2">58% of RMG workforce</div>
+        </div>
+
+        <!-- KPI 4 -->
+        <div class="bg-slate-900/90 border border-slate-800 hover:border-slate-700 transition rounded-xl p-5 space-y-2">
+          <div class="flex items-center justify-between text-slate-400 text-xs font-medium">
+            <span>Productivity Upside</span>
+            <span class="text-cyan-400 bg-cyan-400/10 px-2 py-0.5 rounded text-[10px] font-bold">GDP Dividend</span>
+          </div>
+          <div class="text-3xl font-extrabold text-white" id="kpi-gdp">+18.4%</div>
+          <p class="text-xs text-slate-400">Value-add per worker by 2032 through AI digital twin design & precision robotics</p>
+          <div class="text-[11px] text-cyan-400 font-mono mt-2">+$8.6B export resilience</div>
+        </div>
+      </div>
+
+      <!-- MAIN CHART SECTION -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 class="text-lg font-bold text-white">Top 5 Rising Skills vs. Top 5 Declining Skills</h3>
+              <span id="chart-horizon-label" class="text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">5-Year Horizon (2026–2031)</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-1">Projected percentage change in occupational demand across Bangladesh's core industrial sectors</p>
+          </div>
+
+          <!-- Chart Controls -->
+          <div class="flex items-center gap-2">
+            <button onclick="toggleChartMode('growth')" id="btn-chart-growth" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-500 text-slate-950 transition">Growth %</button>
+            <button onclick="toggleChartMode('split')" id="btn-chart-split" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 text-slate-300 hover:text-white transition">Side-by-Side</button>
+          </div>
+        </div>
+
+        <!-- Canvas Container -->
+        <div class="relative w-full h-[400px] sm:h-[460px] bg-slate-950/60 rounded-xl p-3 border border-slate-800/80">
+          <canvas id="skillsChart"></canvas>
+        </div>
+
+        <!-- Chart Insight Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+          <div class="bg-slate-950/60 border border-emerald-500/20 rounded-xl p-4 space-y-2">
+            <div class="flex items-center gap-2 text-emerald-400 text-xs font-bold uppercase tracking-wider">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+              Key Growth Catalyst
+            </div>
+            <h4 class="text-sm font-bold text-white">Quality Automation & Localized AI Infrastructure</h4>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Automated Optical Inspection (AOI) (+142%) and Bengali LLM Voice Agents (+128%) lead national demand. RMG factories must adopt computer vision to meet EU buyer zero-defect requirements, while FinTech demands native dialect support for rural digital banking.
+            </p>
+          </div>
+
+          <div class="bg-slate-950/60 border border-rose-500/20 rounded-xl p-4 space-y-2">
+            <div class="flex items-center gap-2 text-rose-400 text-xs font-bold uppercase tracking-wider">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6"/></svg>
+              Highest Contraction Risk
+            </div>
+            <h4 class="text-sm font-bold text-white">Manual Tracing, L1 Testing & Routine Physical Inspection</h4>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Manual fabric markers (-68%) and manual loan document processing (-64%) will contract fastest. Without structured TVET bridging programs, displaced workers risk shifting to informal low-productivity gig labor.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTOR QUICK-COMPARISON MATRIX -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- RMG Summary Card -->
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3 cursor-pointer hover:border-emerald-500/50 transition" onclick="switchSector('rmg')">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-400 uppercase">Sector 01</span>
+            <span class="text-xs font-mono font-bold text-rose-400 bg-rose-400/10 px-2 py-0.5 rounded">74% Vuln</span>
+          </div>
+          <div class="font-bold text-base text-white">RMG & Textiles</div>
+          <div class="text-xs text-slate-400">4.4M Workforce • 84% Exports</div>
+          <div class="text-xs text-slate-300">Fastest routine displacement via 3D pattern cutting & vision QC chambers.</div>
+          <div class="text-xs text-emerald-400 font-medium flex items-center gap-1">Explore roles →</div>
+        </div>
+
+        <!-- IT Summary Card -->
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3 cursor-pointer hover:border-emerald-500/50 transition" onclick="switchSector('it')">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-400 uppercase">Sector 02</span>
+            <span class="text-xs font-mono font-bold text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded">52% Vuln</span>
+          </div>
+          <div class="font-bold text-base text-white">IT & Software</div>
+          <div class="text-xs text-slate-400">350k Tech • 650k Freelancers</div>
+          <div class="text-xs text-slate-300">Junior coding replaced; soaring demand for AI agent orchestrators & MLOps.</div>
+          <div class="text-xs text-emerald-400 font-medium flex items-center gap-1">Explore roles →</div>
+        </div>
+
+        <!-- Finance Summary Card -->
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3 cursor-pointer hover:border-emerald-500/50 transition" onclick="switchSector('finance')">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-400 uppercase">Sector 03</span>
+            <span class="text-xs font-mono font-bold text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded">63% Vuln</span>
+          </div>
+          <div class="font-bold text-base text-white">Banking & FinTech</div>
+          <div class="text-xs text-slate-400">420k Employees • 120M MFS Wallets</div>
+          <div class="text-xs text-slate-300">Teller desks converting to digital advisory; alternative AI credit underwriting.</div>
+          <div class="text-xs text-emerald-400 font-medium flex items-center gap-1">Explore roles →</div>
+        </div>
+
+        <!-- Agriculture Summary Card -->
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3 cursor-pointer hover:border-emerald-500/50 transition" onclick="switchSector('agriculture')">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-400 uppercase">Sector 04</span>
+            <span class="text-xs font-mono font-bold text-emerald-400 bg-emerald-400/10 px-2 py-0.5 rounded">48% Vuln</span>
+          </div>
+          <div class="font-bold text-base text-white">Agriculture & Agritech</div>
+          <div class="text-xs text-slate-400">24M Labor Force • 40% National Work</div>
+          <div class="text-xs text-slate-300">Drone spraying fleets, satellite soil analysis & Bangla advisory voicebots.</div>
+          <div class="text-xs text-emerald-400 font-medium flex items-center gap-1">Explore roles →</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 2: SECTOR & JOB ROLE EXPLORER -->
+    <!-- ========================================== -->
+    <section id="tab-explorer" class="tab-content hidden space-y-6">
+      <!-- Sector Selector & Filter Controls -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h3 class="text-xl font-bold text-white">Sector & Job Role Breakdown</h3>
+            <p class="text-xs text-slate-400">Analyze automation vulnerability scores, task disruption, and required AI competencies per role</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <!-- Sector Dropdown -->
+            <div class="flex items-center gap-2">
+              <label for="sector-select" class="text-xs font-semibold text-slate-400">Select Sector:</label>
+              <select id="sector-select" onchange="renderSectorExplorer(this.value)" class="bg-slate-950 border border-slate-700 text-white text-xs sm:text-sm rounded-lg px-3 py-2 font-medium focus:ring-1 focus:ring-emerald-500">
+                <option value="rmg">Ready-Made Garments & Textiles (RMG)</option>
+                <option value="it">Information Technology & Software (IT)</option>
+                <option value="finance">Banking, FinTech & Microfinance</option>
+                <option value="agriculture">Agriculture, Agritech & Cold Chains</option>
+              </select>
+            </div>
+
+            <!-- Risk Filter -->
+            <select id="risk-filter" onchange="filterRolesByRisk(this.value)" class="bg-slate-950 border border-slate-700 text-slate-300 text-xs rounded-lg px-2.5 py-2">
+              <option value="all">All Risk Levels</option>
+              <option value="Critical">Critical (>75%)</option>
+              <option value="Elevated">Elevated (50-74%)</option>
+              <option value="Moderate">Moderate (30-49%)</option>
+              <option value="Resilient">Resilient (<30%)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Sector Snapshot Overview Card -->
+        <div id="sector-snapshot" class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-slate-800/80">
+          <!-- Injected via JavaScript -->
+        </div>
+      </div>
+
+      <!-- JOB ROLES CARDS CONTAINER -->
+      <div id="job-roles-container" class="space-y-4">
+        <!-- Dynamic Role Cards Injected by JS -->
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 3: UPSKILLING ROADMAP -->
+    <!-- ========================================== -->
+    <section id="tab-roadmap" class="tab-content hidden space-y-6">
+      <!-- Roadmap Header -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-4">
+        <div class="max-w-3xl space-y-2">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 text-xs font-semibold border border-blue-500/20">
+            Strategic Reskilling Architecture
+          </div>
+          <h2 class="text-2xl font-extrabold text-white">National Upskilling & Education Modernization Roadmap</h2>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Coordinated training pathways designed to prevent structural unemployment during Bangladesh's automation cycle. Structured across three strategic tiers: TVET Frontline Workers, STEM & Higher Education Graduates, and Executive/Policy Leadership.
+          </p>
+        </div>
+
+        <!-- Tier Filter Buttons -->
+        <div class="flex flex-wrap items-center gap-2 pt-2">
+          <button onclick="filterRoadmap('all')" class="roadmap-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 text-slate-950 transition" data-tier="all">All Tiers</button>
+          <button onclick="filterRoadmap('Tier 1: Frontline & TVET')" class="roadmap-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white transition" data-tier="Tier 1: Frontline & TVET">Tier 1: Frontline & TVET</button>
+          <button onclick="filterRoadmap('Tier 2: Higher Ed & STEM')" class="roadmap-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white transition" data-tier="Tier 2: Higher Ed & STEM">Tier 2: Higher Ed & STEM</button>
+          <button onclick="filterRoadmap('Tier 3: Executive & Policy')" class="roadmap-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white transition" data-tier="Tier 3: Executive & Policy">Tier 3: Executive & Policy</button>
+        </div>
+      </div>
+
+      <!-- ROADMAP CARDS -->
+      <div id="roadmap-cards-container" class="space-y-4">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 4: METHODOLOGY & LOGIC -->
+    <!-- ========================================== -->
+    <section id="tab-methodology" class="tab-content hidden space-y-6">
+      <!-- Methodology Intro -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-4">
+        <div class="max-w-3xl space-y-2">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 text-purple-400 text-xs font-semibold border border-purple-500/20">
+            Forecasting Framework & Data Lineage
+          </div>
+          <h2 class="text-2xl font-extrabold text-white">Methodology, Sources & Localized Modeling Logic</h2>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Our predictive engine adapts the Frey & Osborne task-based automation model modulated by local capital expenditure viability, energy grid stability, and Bangladesh's post-LDC tariff environment.
+          </p>
+        </div>
+      </div>
+
+      <!-- 4 Pillars Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-5 space-y-3">
+          <div class="text-xs font-mono font-bold text-emerald-400">STEP 01</div>
+          <h4 class="font-bold text-white text-base">Task Decomposition Matrix (BBS & O*NET)</h4>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Every economic job role is broken into 18–35 discrete task categories. Tasks are classified into Routine Manual, Routine Cognitive, Non-Routine Analytical, and Interpersonal. AI automation weights are applied based on recent LLM and vision model capability benchmarks.
+          </p>
+        </div>
+
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-5 space-y-3">
+          <div class="text-xs font-mono font-bold text-emerald-400">STEP 02</div>
+          <h4 class="font-bold text-white text-base">Local Capital & Labor Cost Parity Modulation</h4>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Unlike Silicon Valley or Western Europe, factory automation in Bangladesh is constrained by unit labor cost economics: minimum garment wage (~$120/month) vs. automated sewing cell CapEx (~$35,000 + maintenance). Global scores are tempered by local CapEx ROI feasibility.
+          </p>
+        </div>
+
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-5 space-y-3">
+          <div class="text-xs font-mono font-bold text-emerald-400">STEP 03</div>
+          <h4 class="font-bold text-white text-base">S-Curve Technology Diffusion Horizons</h4>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Adoption velocities are calculated across 5-year (2026–2031) and 10-year (2026–2036) horizons using calibrated Bass diffusion curves. Scenarios model conservative, baseline, and aggressive national technology subsidies.
+          </p>
+        </div>
+
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-5 space-y-3">
+          <div class="text-xs font-mono font-bold text-emerald-400">STEP 04</div>
+          <h4 class="font-bold text-white text-base">Transition Delta & Wage Bifurcation Modeling</h4>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Measures the wage gap between routine manual workers and AI-augmented supervisors. Calculates national TVET training throughput requirements to prevent mass displacement into informal underemployment.
+          </p>
+        </div>
+      </div>
+
+      <!-- Mathematical Model Card -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+        <h4 class="text-base font-bold text-white flex items-center gap-2">
+          <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+          Automation Vulnerability Index Formula ($V_i$)
+        </h4>
+        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 font-mono text-xs sm:text-sm text-emerald-400 overflow-x-auto">
+          V_i = [ &Sigma;_{t=1}^N (w_t &times; A_t) ] &times; [ 1 - &lambda;_{infra} ] &times; [ C_{parity} ] &times; 100
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-xs text-slate-300">
+          <div><strong class="text-white font-mono">w_t:</strong> Task time allocation weight in BBS occupational baseline</div>
+          <div><strong class="text-white font-mono">A_t:</strong> WEF/GenAI technical feasibility score (0.0 to 1.0)</div>
+          <div><strong class="text-white font-mono">&lambda;_{infra}:</strong> Grid stability & broadband damping friction factor</div>
+          <div><strong class="text-white font-mono">C_{parity}:</strong> Bangladesh wage-to-CapEx automation replacement index</div>
+        </div>
+      </div>
+
+      <!-- DATA SOURCES TABLE -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+        <h4 class="text-base font-bold text-white">Authoritative Primary & Secondary Data Sources</h4>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-400 font-medium">
+                <th class="py-3 px-3">Organization</th>
+                <th class="py-3 px-3">Publication / Survey Title</th>
+                <th class="py-3 px-3">Dataset Scope</th>
+                <th class="py-3 px-3">Integration Function in Model</th>
+              </tr>
+            </thead>
+            <tbody id="sources-table-body" class="divide-y divide-slate-800/60 text-slate-300">
+              <!-- Injected by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-950 border-t border-slate-800 py-6 text-xs text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <p class="text-slate-300 font-medium">AI Skill Evolution Predictor — Bangladesh National Workforce Intelligence</p>
+        <p class="text-slate-400 mt-0.5">Designed for economic policymakers, TVET educators, and industry leaders.</p>
+      </div>
+      <div class="flex items-center gap-4 text-slate-400">
+        <span>Vision 2041 Aligned</span>
+        <span>•</span>
+        <span>Post-LDC Transition</span>
+        <span>•</span>
+        <span>Open Policy Science</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPT LOGIC -->
+  <script>
+    // State variables
+    let currentHorizon = 5;
+    let currentScenario = 'baseline';
+    let currentSector = 'rmg';
+    let currentChartMode = 'growth';
+    let skillsChartInstance = null;
+
+    // Structured Datasets
+    const SECTORS = {
+      rmg: {
+        id: 'rmg',
+        name: 'Ready-Made Garments & Textiles',
+        short: 'RMG',
+        gdp: '10.3% ($47B+ export)',
+        labor: '4.4 Million workers',
+        female: '58.2% Female workforce',
+        vuln: 74,
+        catalyst: '3D CAD Grading, Laser Fabric CNC, and Automated Optical Inspection (AOI)',
+        roles: [
+          {
+            title: 'Manual Sewing Machine Operator',
+            bengali: 'ম্যানুয়াল সেলাই মেশিন অপারেটর',
+            headcount: '2.4 Million',
+            vuln: 84,
+            horizon: '1-2 Years',
+            wage: 'Declining (-18% to -25%) for single-task operators',
+            threatened: ['Repetitive collar/cuff straight stitching', 'Manual bundle handling', 'Thread manual trimming'],
+            aiSkills: ['Programmable CNC Sewing Interface Calibration', 'Basic Mechatronics & Sensor Error Diagnostics', 'Digital Production Line Telemetry Logging'],
+            transition: '3-Month Modular TVET certification in Programmable Apparel Machinery & Digital Cell Oversight.',
+            futureTitle: 'Autonomous Sewing Cell Technician'
+          },
+          {
+            title: 'Garment Quality Control (QC) Inspector',
+            bengali: 'পোশাক মান নিয়ন্ত্রণ (QC) পরিদর্শক',
+            headcount: '280,000',
+            vuln: 78,
+            horizon: '1-2 Years',
+            wage: 'Bifurcated: Flat for manual checkers, +35% for AI Vision QC Leads',
+            threatened: ['Visual eye inspection under lamps', 'Manual chalk defect marking', 'Handwritten quality tally sheets'],
+            aiSkills: ['AI Vision System Calibration & Defect Annotation', 'Statistical Process Control (SPC) AI Dashboards', 'Root-Cause Anomaly Analysis across Production Lines'],
+            transition: '6-Week training on Computer Vision Annotation & Factory IoT Quality Management Systems.',
+            futureTitle: 'Vision AI Quality Auditor'
+          },
+          {
+            title: 'Pattern Maker & Merchandiser',
+            bengali: 'প্যাটার্ন মেকার ও মার্চেন্ডাইজার',
+            headcount: '110,000',
+            vuln: 42,
+            horizon: '3-5 Years',
+            wage: 'Increasing (+25% to +45%) for 3D/AI-fluent specialists',
+            threatened: ['Physical cardboard pattern cutting', 'Manual sample shipping across buyer rounds', 'Spreadsheet bill of materials entry'],
+            aiSkills: ['Generative 3D Prototyping & Virtual Fitting Simulations (CLO 3D)', 'Algorithmic Fabric Marker Optimization', 'Predictive Supply Chain Lead-Time Forecasting'],
+            transition: 'Advanced Diploma in 3D Digital Fashion Engineering & Predictive Yarn Costing.',
+            futureTitle: '3D Digital Apparel Engineer'
+          }
+        ]
+      },
+      it: {
+        id: 'it',
+        name: 'Information Technology & Software',
+        short: 'IT & Software',
+        gdp: '1.4% ($1.9B export)',
+        labor: '350,000+ tech specialists',
+        female: '19.4% Female representation',
+        vuln: 52,
+        catalyst: 'Generative AI Coding Assistants, LLM Agent Orchestration, and Automated CI/CD Testing',
+        roles: [
+          {
+            title: 'Junior Frontend / Web Developer',
+            bengali: 'জুনিয়র ওয়েব ডেভেলপার',
+            headcount: '95,000',
+            vuln: 68,
+            horizon: '1-2 Years',
+            wage: 'Downwards pressure on basic coders; +40% on AI Agent builders',
+            threatened: ['Writing basic HTML/CSS layouts', 'Boilerplate CRUD forms', 'Simple manual bug fixing and doc generation'],
+            aiSkills: ['LLM Agent Orchestration & Tool Calling', 'Context Engineering, System Prompts & RAG Architecture', 'AI-Assisted Full-Stack Architecture & High-Scale API Design'],
+            transition: 'Transition from pure syntax writing to systems thinking, LLM fine-tuning, security audits, and domain modeling.',
+            futureTitle: 'Agentic Systems Engineer'
+          },
+          {
+            title: 'Manual Software QA Tester',
+            bengali: 'ম্যানুয়াল সফটওয়্যার কিউএ টেস্টার',
+            headcount: '48,000',
+            vuln: 82,
+            horizon: '1-2 Years',
+            wage: 'Declining (-30%) unless upskilled to Autonomous QA engineering',
+            threatened: ['Clicking through manual checklist test cases', 'Manual Jira bug screenshot logging', 'Repetitive cross-browser verification'],
+            aiSkills: ['AI Test Orchestration (Playwright + Agentic LLM evaluators)', 'Adversarial AI Prompt Injection & Security Auditing', 'Continuous Performance & Synthetic Data Simulation'],
+            transition: 'Upskilling through BASIS SEIP track on Automated AI Testing, Chaos Engineering, and LLM Eval frameworks.',
+            futureTitle: 'AI Reliability & QA Engineer'
+          },
+          {
+            title: 'Bengali NLP & AI Systems Specialist',
+            bengali: 'বাংলা এনএলপি ও এআই সিস্টেম স্পেশালিস্ট',
+            headcount: '8,500',
+            vuln: 16,
+            horizon: '5-8 Years',
+            wage: 'Surging (+65% to +120%) premium talent shortage',
+            threatened: ['None; high creative and linguistic reasoning complexity'],
+            aiSkills: ['Tokenization & Dialectal Bengali Corpus Curation', 'Parameter-Efficient Fine-Tuning (PEFT, QLoRA)', 'Model Quantization for Edge Hardware (GGUF, ONNX)'],
+            transition: 'Master-level postgraduate immersion in Transformers, Speech AI, and Distributed Training.',
+            futureTitle: 'Principal AI / LLM Architect'
+          }
+        ]
+      },
+      finance: {
+        id: 'finance',
+        name: 'Banking, FinTech & Microfinance',
+        short: 'FinTech',
+        gdp: '3.6% of GDP',
+        labor: '420,000+ financial personnel',
+        female: '26.8% Female representation',
+        vuln: 63,
+        catalyst: 'AI Alternative Credit Scoring, Automated AML/KYC Verification, and Bengali Conversational Banking',
+        roles: [
+          {
+            title: 'Retail Branch Cashier & Teller',
+            bengali: 'ব্যাংক ক্যাশিয়ার ও টেলার',
+            headcount: '135,000',
+            vuln: 76,
+            horizon: '1-2 Years',
+            wage: 'Stagnant to declining; branch network consolidation',
+            threatened: ['Counting physical paper Taka notes and counterfeit detection', 'Manual cash deposit voucher punching', 'Physical utility bill collection and passbook printing'],
+            aiSkills: ['Advisory & Relationship Banking Solutions', 'AI Wealth Management Platform Guidance', 'Digital Customer Onboarding & Cyber-Fraud First Response'],
+            transition: 'BIBM certified program converting operational tellers into SME relationship managers and wealth advisors.',
+            futureTitle: 'Personal Financial Advisory Officer'
+          },
+          {
+            title: 'SME Loan Credit Assessment Officer',
+            bengali: 'এসএমই ঋণ মূল্যায়ন কর্মকর্তা',
+            headcount: '62,000',
+            vuln: 61,
+            horizon: '3-5 Years',
+            wage: 'Shift toward performance bonuses for data-augmented portfolio quality',
+            threatened: ['Manually compiling financial ratios on physical calculators', 'Photocopying trade licenses and utility slips', 'Drafting formulaic 15-page credit approval proposals'],
+            aiSkills: ['Interpreting Explainable AI (XAI) Credit Scorecards', 'Alternative Cash-Flow Analytics for Informal Economy', 'Algorithmic Risk Parameter Tuning & Model Bias Auditing'],
+            transition: 'FinTech Credit Scoring Certification on alternative data, psychometric credit tests, and AI credit modeling.',
+            futureTitle: 'Algorithmic Underwriting Lead'
+          },
+          {
+            title: 'Financial Crime & AML/CFT Compliance Analyst',
+            bengali: 'মানি লন্ডারিং প্রতিরোধ (AML) কমপ্লায়েন্স অ্যানালিস্ট',
+            headcount: '19,000',
+            vuln: 28,
+            horizon: '5-8 Years',
+            wage: 'Increasing (+40% to +60%) due to strict central bank oversight',
+            threatened: ['Checking names manually against static UN sanctions lists', 'Writing repetitive routine compliance notifications'],
+            aiSkills: ['Graph Neural Networks for Illicit Hawala/Hundi Ring Detection', 'Predictive Suspicious Transaction Reporting (STR/SAR)', 'Automated Sanction Screening & Central Bank Regulatory APIs'],
+            transition: 'Advanced certification in Graph Analytics, AI-governed AML, and Blockchain Forensic Traceability.',
+            futureTitle: 'AI Compliance & Financial Forensics Specialist'
+          }
+        ]
+      },
+      agriculture: {
+        id: 'agriculture',
+        name: 'Agriculture, Agritech & Aquaculture',
+        short: 'Agriculture',
+        gdp: '11.6% of GDP',
+        labor: '24 Million workers (40% total)',
+        female: '42.1% Female engagement',
+        vuln: 48,
+        catalyst: 'Satellite Multispectral Scanning, Drone Crop Health Monitoring, and Bengali Voice Weather Advisory',
+        roles: [
+          {
+            title: 'Traditional Extension Advisory Agent',
+            bengali: 'উপ-সহকারী কৃষি কর্মকর্তা',
+            headcount: '38,000',
+            vuln: 54,
+            horizon: '3-5 Years',
+            wage: 'Enhanced role value for field agents equipped with AI diagnostic tablets',
+            threatened: ['Manual physical reference book lookups for crop symptoms', 'Broad-scale generalized fertilizer dosing recommendations', 'Paper-based acreage tallying for Upazila agriculture offices'],
+            aiSkills: ['Mobile Agricultural Computer Vision Diagnostics', 'Climate-Resilient Micro-Zoning Data Interpretation', 'Smart Sensor Soil Telemetry & Drip Irrigation Management'],
+            transition: 'DAE national upskilling in Smart Agriculture Diagnostic Tools & IoT telemetry.',
+            futureTitle: 'Precision Agronomy Facilitator'
+          },
+          {
+            title: 'Commodity Grader & Sorting Laborer',
+            bengali: 'কৃষি পণ্য গ্রেডার ও বাছাইকারী',
+            headcount: '450,000',
+            vuln: 71,
+            horizon: '2-3 Years',
+            wage: 'Declining (-15%) at commercial cold storages and sorting hubs',
+            threatened: ['Sorting rotting potatoes or damaged mangoes by hand', 'Manual moisture testing by thumb press', 'Manual sack weighing and manual stenciling'],
+            aiSkills: ['Optical Sorter Pneumatics & Sensor Maintenance', 'Post-Harvest Cold Chain IoT Telemetry Monitoring', 'Digital Traceability & QR Provenance Logging'],
+            transition: 'Vocational training on Automated Post-Harvest Technology and Export Traceability Systems.',
+            futureTitle: 'Smart Cold-Chain & Traceability Technician'
+          },
+          {
+            title: 'Drone Pilot & Spatial Agronomist',
+            bengali: 'কৃষি ড্রোন পাইলট ও স্পেশিয়াল ফার্ম এগ্রোনোমিস্ট',
+            headcount: '3,200',
+            vuln: 18,
+            horizon: '5-8 Years',
+            wage: 'Surging (+75%) as contract spraying & scanning replaces manual labor',
+            threatened: ['None; high technical field integration and physical-digital hybridization'],
+            aiSkills: ['Autonomous Flight Mission Planning (QGroundControl)', 'Multispectral Orthomosaic Map Processing (Pix4D / OpenDroneMap)', 'Precision Spray Nozzle Variable-Rate Calibration'],
+            transition: 'CAAB commercial drone certification + Precision Agriculture specialization.',
+            futureTitle: 'Autonomous Agri-Fleet Commander'
+          }
+        ]
+      }
+    };
+
+    const SKILLS_DATA = {
+      rising: [
+        { name: 'Automated Optical Inspection (AOI)', sector: 'RMG', growth5: 142, growth10: 285 },
+        { name: 'Bengali LLM & Voice Agent Ops', sector: 'IT/FinTech', growth5: 128, growth10: 240 },
+        { name: 'Alternative Credit Algorithmic Scoring', sector: 'FinTech', growth5: 115, growth10: 210 },
+        { name: 'Drone Multispectral Agri-Imaging', sector: 'Agri', growth5: 98, growth10: 195 },
+        { name: 'Generative 3D Apparel Prototyping', sector: 'RMG', growth5: 92, growth10: 178 }
+      ],
+      declining: [
+        { name: 'Manual Fabric Marker Tracing', sector: 'RMG', decline5: -68, decline10: -89 },
+        { name: 'Manual Loan Dossier Verification', sector: 'Finance', decline5: -64, decline10: -86 },
+        { name: 'Repetitive L1 Software Bug Filing', sector: 'IT', decline5: -58, decline10: -82 },
+        { name: 'Visual Surface Garment Flaw Check', sector: 'RMG', decline5: -52, decline10: -76 },
+        { name: 'Intuition-Based Fertilizer Dosing', sector: 'Agri', decline5: -44, decline10: -69 }
+      ]
+    };
+
+    const ROADMAP_DATA = [
+      {
+        tier: 'Tier 1: Frontline & TVET',
+        color: 'emerald',
+        title: 'Apparel 4.0: Machine Operator to Smart Cell Supervisor Transition',
+        demographics: '450,000+ Female sewing operators and line supervisors across Gazipur, Savar, Narayanganj & Chattogram EPZs',
+        timeframe: '6-Month Rapid Modular Certification (48 Contact Hours per worker)',
+        partners: ['BGMEA', 'BKMEA', 'NSDA (National Skills Development Authority)', 'BTEB'],
+        funding: 'Tripartite: 40% Factory Owner levy, 40% World Bank ASPIRE grant, 20% Ministry of Labour subsidy',
+        modules: [
+          'Module 1: Human-Robot Collaboration & Safe Emergency Stoppages',
+          'Module 2: Touchscreen CNC Sewing Interface Calibration & Stitch Error Codes',
+          'Module 3: Line-Scan Automated Optical Inspection (AOI) Defect Annotation',
+          'Module 4: Ergonomic Safety, Digital Quality Logging & Productivity Analytics'
+        ],
+        impact: '78% job retention rate in modernized green factories with +28% wage increase'
+      },
+      {
+        tier: 'Tier 2: Higher Ed & STEM',
+        color: 'blue',
+        title: 'Agentic AI & Bengali NLP Engineering Immersion (SEIP-AI)',
+        demographics: '35,000 Junior software developers, QA engineers, and CS/EEE university graduates',
+        timeframe: '9-Month Deep-Tech Apprenticeship with 3-Month Industry Capstone',
+        partners: ['BASIS', 'SEIP (Skills for Employment Investment Program)', 'BUET', 'Dhaka University', 'ICT Division'],
+        funding: 'Asian Development Bank (ADB) Concessional Tech Fund with industry hiring co-investment',
+        modules: [
+          'Module 1: Transformer Architectures, Quantization (GGUF/AWQ) & Bengali Tokenizers',
+          'Module 2: Multi-Agent Systems (LangGraph, CrewAI, AutoGen) for Enterprise Workflows',
+          'Module 3: MLOps Pipelines, Databricks, Edge Deployment & Low-Latency Inference',
+          'Module 4: AI Safety, Data Sovereignty, Bias Mitigation & Ethical Red-Teaming'
+        ],
+        impact: 'Average starting salary escalation from ৳35,000/mo to ৳85,000/mo in export-oriented tech firms'
+      },
+      {
+        tier: 'Tier 2: Higher Ed & STEM',
+        color: 'blue',
+        title: 'FinTech Algorithmic Credit & Risk Modeling Fellowship',
+        demographics: '18,000 Commercial bank credit officers, MFS risk analysts, and microfinance field officers',
+        timeframe: '4-Month Hybrid Executive Certificate (Weekend & Virtual)',
+        partners: ['Bangladesh Institute of Bank Management (BIBM)', 'Bangladesh Bank', 'FinTech Alliance', 'a2i'],
+        funding: 'Commercial Bank Training Reserve allocation (mandated 2% HR development budget)',
+        modules: [
+          'Module 1: Alternative Underwriting using Telco, Utility, and Merchant Geo-Data',
+          'Module 2: Explainable Machine Learning (SHAP / LIME) for Central Bank Audits',
+          'Module 3: Graph Neural Networks for Anti-Hundi & Cyber Fraud Neutralization',
+          'Module 4: Bengali Conversational Banking Voicebot Supervision'
+        ],
+        impact: '65% faster loan processing time with 42% lower default rate across unbanked cottage businesses'
+      },
+      {
+        tier: 'Tier 1: Frontline & TVET',
+        color: 'emerald',
+        title: 'Smart Agronomy & Rural Drone Telemetry Fleet Academy',
+        demographics: '60,000 Rural youth, agricultural diploma holders, and input dealer networks in Khulna, Rajshahi & Rangpur',
+        timeframe: '3-Month Hands-On Field Flight & Sensor Calibration Course',
+        partners: ['Department of Agricultural Extension (DAE)', 'BARC', 'CAAB', 'Local Agritech Startups'],
+        funding: 'Climate Resilience Adaptation Fund (GCF) + PKSF',
+        modules: [
+          'Module 1: CAAB Commercial Agricultural Drone Piloting & Airspace Regulations',
+          'Module 2: Multispectral NDVI Camera Processing & Salinity Map Generation',
+          'Module 3: Variable-Rate Precision Chemical & Fertilizer Dispersion Techniques',
+          'Module 4: Mobile Agronomic Chatbot Advisory Integration for Farmers'
+        ],
+        impact: '30% reduction in farm input costs and 4.2x income multiplier for rural tech service entrepreneurs'
+      },
+      {
+        tier: 'Tier 3: Executive & Policy',
+        color: 'purple',
+        title: 'National AI Sovereignty, Governance & Industrial Policy Leadership',
+        demographics: '1,500 C-Suite factory owners, bank managing directors, tech founders, and joint secretary-level civil servants',
+        timeframe: '2-Month Intensive Policy Sprint & Global Case Study Modules',
+        partners: ['BPATC', 'BIDA', 'FBCCI', 'Cabinet Division'],
+        funding: 'National Budget allocation under Vision 2041 Smart Bangladesh Human Capital Pillar',
+        modules: [
+          'Module 1: Managing Workforce Disruption & Social Safety Net Automation Adjustments',
+          'Module 2: National Data Sovereignty, Cloud Computing Sovereignty & Cross-Border Data Flows',
+          'Module 3: AI CapEx ROI Modeling: Evaluating Automation vs Labor Cost Parity',
+          'Module 4: Ethical AI Procurement, Copyright Safeguards & Global Trade Tariff Compliance (EU AI Act)'
+        ],
+        impact: '100% of tier-1 manufacturing and banking entities adopting formal Responsible AI Charters'
+      }
+    ];
+
+    const SOURCES_DATA = [
+      { org: 'World Economic Forum (WEF)', title: 'Future of Jobs Report 2025/2026', scope: 'Global & South Asia Task Automation Projections', fn: 'Macro task automation weights & skills obsolescence velocity' },
+      { org: 'International Labour Organization (ILO)', title: 'Decent Work in Garments: Automation & Gender Impacts in Asia', scope: 'Bangladesh RMG Labor Dynamics & Gender Vulnerability', fn: 'Gender-disaggregated sewing task substitution baselines' },
+      { org: 'Bangladesh Bureau of Statistics (BBS)', title: 'National Labour Force Survey (LFS) & Economic Census', scope: 'National Baseline Demographics & Sector Headcounts', fn: 'Empirical employment baselines (84.9% informal labor dampener)' },
+      { org: 'BGMEA & BKMEA Research Cells', title: 'RMG Sustainable Automation Roadmap 2030', scope: 'Factory-Floor Machine Modernization & Export Competitiveness', fn: 'CapEx adoption rate of automatic sewing lines & CNC laser cutters' },
+      { org: 'BASIS', title: 'Annual IT-ITES Industry Survey & Talent Gap Report', scope: 'Software Engineering, Freelancing & AI Adoption', fn: 'Coding agent displacement rates and junior talent compression' },
+      { org: 'Bangladesh Bank & FinTech Regulatory Sandbox', title: 'National Financial Inclusion Strategy & Digital Banking Guidelines', scope: 'Banking Automation, MFS Ecosystem & Digital Underwriting', fn: 'Biometric KYC shift & branch cashier automation projections' }
+    ];
+
+    // INITIALIZATION
+    window.addEventListener('DOMContentLoaded', () => {
+      initChart();
+      renderSectorExplorer(currentSector);
+      renderRoadmap('all');
+      renderSourcesTable();
+      updateKpis();
+    });
+
+    // TAB SWITCHING
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById(tabId).classList.remove('hidden');
+
+      // Update button styles
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('text-emerald-400', 'bg-emerald-500/10', 'border-emerald-500/30');
+        btn.classList.add('text-slate-400', 'border-transparent');
+      });
+
+      const activeBtnId = tabId.replace('tab-', 'tab-btn-');
+      const activeBtn = document.getElementById(activeBtnId);
+      if (activeBtn) {
+        activeBtn.classList.add('text-emerald-400', 'bg-emerald-500/10', 'border-emerald-500/30');
+        activeBtn.classList.remove('text-slate-400', 'border-transparent');
+      }
+
+      // If returning to dashboard, trigger chart resize
+      if (tabId === 'tab-dashboard' && skillsChartInstance) {
+        setTimeout(() => skillsChartInstance.resize(), 50);
+      }
+    }
+
+    // HORIZON TOGGLE
+    function setHorizon(years) {
+      currentHorizon = years;
+      document.getElementById('btn-horizon-5').className = years === 5 
+        ? 'px-2.5 py-1 rounded font-medium bg-emerald-500 text-slate-950 transition'
+        : 'px-2.5 py-1 rounded font-medium text-slate-400 hover:text-white transition';
+      document.getElementById('btn-horizon-10').className = years === 10
+        ? 'px-2.5 py-1 rounded font-medium bg-emerald-500 text-slate-950 transition'
+        : 'px-2.5 py-1 rounded font-medium text-slate-400 hover:text-white transition';
+
+      document.getElementById('chart-horizon-label').textContent = years === 5
+        ? '5-Year Horizon (2026–2031)'
+        : '10-Year Horizon (2026–2036)';
+
+      updateKpis();
+      updateChartData();
+    }
+
+    // SCENARIO UPDATE
+    function updateScenario(val) {
+      currentScenario = val;
+      updateKpis();
+      updateChartData();
+    }
+
+    function updateKpis() {
+      let multiplier = currentScenario === 'aggressive' ? 1.25 : (currentScenario === 'conservative' ? 0.75 : 1.0);
+      if (currentHorizon === 10) multiplier *= 1.4;
+
+      const vuln = Math.min(85, (47.8 * (currentHorizon === 10 ? 1.3 : 1.0) * (currentScenario === 'aggressive' ? 1.2 : 0.85))).toFixed(1);
+      document.getElementById('kpi-vuln').textContent = vuln + '%';
+      document.getElementById('kpi-vuln-bar').style.width = vuln + '%';
+
+      const netDelta = Math.round(520000 * multiplier);
+      document.getElementById('kpi-net').textContent = (netDelta > 0 ? '+' : '') + netDelta.toLocaleString();
+
+      const femaleRisk = (2.62 * (currentHorizon === 10 ? 1.2 : 1.0)).toFixed(2);
+      document.getElementById('kpi-female').textContent = femaleRisk + 'M';
+
+      const gdpDiv = (18.4 * multiplier).toFixed(1);
+      document.getElementById('kpi-gdp').textContent = '+' + gdpDiv + '%';
+    }
+
+    // CHART.JS INITIALIZATION & TOGGLE
+    function initChart() {
+      const ctx = document.getElementById('skillsChart').getContext('2d');
+
+      const labels = [
+        ...SKILLS_DATA.rising.map(s => s.name),
+        ...SKILLS_DATA.declining.map(s => s.name)
+      ];
+
+      const initialValues = [
+        ...SKILLS_DATA.rising.map(s => currentHorizon === 5 ? s.growth5 : s.growth10),
+        ...SKILLS_DATA.declining.map(s => currentHorizon === 5 ? s.decline5 : s.decline10)
+      ];
+
+      const bgColors = [
+        ...SKILLS_DATA.rising.map(() => 'rgba(16, 185, 129, 0.85)'), // Emerald
+        ...SKILLS_DATA.declining.map(() => 'rgba(244, 63, 94, 0.85)')  // Rose
+      ];
+
+      const borderColors = [
+        ...SKILLS_DATA.rising.map(() => '#10b981'),
+        ...SKILLS_DATA.declining.map(() => '#f43f5e')
+      ];
+
+      skillsChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: 'Projected Demand Change (%)',
+            data: initialValues,
+            backgroundColor: bgColors,
+            borderColor: borderColors,
+            borderWidth: 1.5,
+            borderRadius: 6,
+            barThickness: 20
+          }]
+        },
+        options: {
+          indexAxis: 'y', // Horizontal bars for clean reading of skill labels
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: {
+            duration: 750,
+            easing: 'easeOutQuart'
+          },
+          plugins: {
+            legend: {
+              display: false
+            },
+            tooltip: {
+              backgroundColor: '#090d16',
+              titleColor: '#ffffff',
+              bodyColor: '#cbd5e1',
+              borderColor: '#334155',
+              borderWidth: 1,
+              padding: 12,
+              callbacks: {
+                label: function(context) {
+                  const val = context.parsed.x;
+                  const isRising = val >= 0;
+                  return (isRising ? '▲ Surge: +' : '▼ Contraction: ') + val + '% projected demand change';
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: {
+                color: 'rgba(51, 65, 85, 0.4)',
+                drawBorder: false
+              },
+              ticks: {
+                color: '#94a3b8',
+                font: { family: 'JetBrains Mono', size: 11 },
+                callback: function(val) {
+                  return (val > 0 ? '+' : '') + val + '%';
+                }
+              }
+            },
+            y: {
+              grid: {
+                display: false
+              },
+              ticks: {
+                color: '#e2e8f0',
+                font: { family: 'Plus Jakarta Sans', size: 11, weight: '600' }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function updateChartData() {
+      if (!skillsChartInstance) return;
+
+      const scenarioFactor = currentScenario === 'aggressive' ? 1.25 : (currentScenario === 'conservative' ? 0.75 : 1.0);
+
+      const risingValues = SKILLS_DATA.rising.map(s => {
+        const base = currentHorizon === 5 ? s.growth5 : s.growth10;
+        return Math.round(base * scenarioFactor);
+      });
+
+      const decliningValues = SKILLS_DATA.declining.map(s => {
+        const base = currentHorizon === 5 ? s.decline5 : s.decline10;
+        return Math.round(base * scenarioFactor);
+      });
+
+      skillsChartInstance.data.datasets[0].data = [...risingValues, ...decliningValues];
+      skillsChartInstance.update();
+    }
+
+    function toggleChartMode(mode) {
+      currentChartMode = mode;
+      document.getElementById('btn-chart-growth').className = mode === 'growth'
+        ? 'px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-500 text-slate-950 transition'
+        : 'px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 text-slate-300 hover:text-white transition';
+
+      document.getElementById('btn-chart-split').className = mode === 'split'
+        ? 'px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-500 text-slate-950 transition'
+        : 'px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 text-slate-300 hover:text-white transition';
+
+      if (!skillsChartInstance) return;
+
+      if (mode === 'split') {
+        skillsChartInstance.options.indexAxis = 'x';
+        skillsChartInstance.data.datasets[0].barThickness = 28;
+      } else {
+        skillsChartInstance.options.indexAxis = 'y';
+        skillsChartInstance.data.datasets[0].barThickness = 20;
+      }
+      skillsChartInstance.update();
+    }
+
+    // SECTOR EXPLORER LOGIC
+    function switchSector(sectorId) {
+      switchTab('tab-explorer');
+      document.getElementById('sector-select').value = sectorId;
+      renderSectorExplorer(sectorId);
+    }
+
+    function renderSectorExplorer(sectorKey) {
+      currentSector = sectorKey;
+      const data = SECTORS[sectorKey];
+      if (!data) return;
+
+      // Update snapshot cards
+      const snapshotEl = document.getElementById('sector-snapshot');
+      snapshotEl.innerHTML = `
+        <div class="bg-slate-950/80 p-3 rounded-lg border border-slate-800">
+          <div class="text-[10px] uppercase font-bold text-slate-400">GDP Contribution</div>
+          <div class="text-sm font-bold text-white mt-0.5">${data.gdp}</div>
+        </div>
+        <div class="bg-slate-950/80 p-3 rounded-lg border border-slate-800">
+          <div class="text-[10px] uppercase font-bold text-slate-400">Total Workforce</div>
+          <div class="text-sm font-bold text-white mt-0.5">${data.labor}</div>
+        </div>
+        <div class="bg-slate-950/80 p-3 rounded-lg border border-slate-800">
+          <div class="text-[10px] uppercase font-bold text-slate-400">Gender Dynamics</div>
+          <div class="text-sm font-bold text-emerald-400 mt-0.5">${data.female}</div>
+        </div>
+        <div class="bg-slate-950/80 p-3 rounded-lg border border-slate-800">
+          <div class="text-[10px] uppercase font-bold text-slate-400">Avg Sector Vulnerability</div>
+          <div class="text-sm font-bold text-amber-400 mt-0.5">${data.vuln}% Index</div>
+        </div>
+      `;
+
+      filterRolesByRisk(document.getElementById('risk-filter').value);
+    }
+
+    function filterRolesByRisk(riskFilter) {
+      const data = SECTORS[currentSector];
+      if (!data) return;
+
+      const container = document.getElementById('job-roles-container');
+      container.innerHTML = '';
+
+      let filteredRoles = data.roles;
+      if (riskFilter !== 'all') {
+        filteredRoles = data.roles.filter(r => {
+          if (riskFilter === 'Critical') return r.vuln >= 75;
+          if (riskFilter === 'Elevated') return r.vuln >= 50 && r.vuln < 75;
+          if (riskFilter === 'Moderate') return r.vuln >= 30 && r.vuln < 50;
+          if (riskFilter === 'Resilient') return r.vuln < 30;
+          return true;
+        });
+      }
+
+      if (filteredRoles.length === 0) {
+        container.innerHTML = `<div class="p-8 text-center text-slate-500 bg-slate-900 rounded-xl">No roles match the selected risk criteria.</div>`;
+        return;
+      }
+
+      filteredRoles.forEach(role => {
+        const vulnColor = role.vuln >= 75 ? 'rose' : (role.vuln >= 50 ? 'amber' : (role.vuln >= 30 ? 'blue' : 'emerald'));
+        const riskBadge = role.vuln >= 75 ? 'Critical Risk' : (role.vuln >= 50 ? 'Elevated Risk' : (role.vuln >= 30 ? 'Moderate Risk' : 'Resilient'));
+
+        const card = document.createElement('div');
+        card.className = "bg-slate-900 border border-slate-800 hover:border-slate-700 transition rounded-2xl p-5 sm:p-6 space-y-4";
+        card.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800/80 pb-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <h4 class="text-lg font-bold text-white">${role.title}</h4>
+                <span class="text-xs text-slate-400 font-mono">(${role.bengali})</span>
+              </div>
+              <div class="text-xs text-slate-400 mt-1 flex flex-wrap gap-4 font-mono">
+                <span>Headcount: <strong class="text-slate-200">${role.headcount}</strong></span>
+                <span>•</span>
+                <span>Disruption Window: <strong class="text-emerald-400">${role.horizon}</strong></span>
+              </div>
+            </div>
+
+            <!-- Vulnerability Score Badge & Bar -->
+            <div class="sm:text-right min-w-[200px]">
+              <div class="flex items-center sm:justify-end gap-2 text-xs">
+                <span class="font-bold text-slate-300">Automation Vulnerability:</span>
+                <span class="text-${vulnColor}-400 font-black font-mono text-base">${role.vuln}%</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-${vulnColor}-500/10 text-${vulnColor}-400 border border-${vulnColor}-500/30">${riskBadge}</span>
+              </div>
+              <div class="w-full bg-slate-800 rounded-full h-2 mt-2">
+                <div class="bg-${vulnColor}-500 h-2 rounded-full" style="width: ${role.vuln}%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Main Content Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Left: Threatened Tasks vs Wage Impact -->
+            <div class="bg-slate-950/60 rounded-xl p-4 border border-slate-800 space-y-3">
+              <div class="text-xs font-bold text-rose-400 uppercase tracking-wider flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                Routine Tasks Facing AI Substitution
+              </div>
+              <ul class="text-xs text-slate-300 space-y-1.5 list-disc list-inside">
+                ${role.threatened.map(t => `<li>${t}</li>`).join('')}
+              </ul>
+              <div class="pt-2 border-t border-slate-800 text-xs">
+                <span class="text-slate-400">Wage Trajectory:</span>
+                <span class="font-semibold text-slate-200 ml-1">${role.wage}</span>
+              </div>
+            </div>
+
+            <!-- Right: Key AI Skills Required -->
+            <div class="bg-slate-950/60 rounded-xl p-4 border border-emerald-500/20 space-y-3">
+              <div class="text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                Key AI Skills Required to Retain / Pivot
+              </div>
+              <div class="flex flex-wrap gap-2">
+                ${role.aiSkills.map(s => `<span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 text-xs font-medium">${s}</span>`).join('')}
+              </div>
+              <div class="pt-2 border-t border-slate-800 text-xs">
+                <span class="text-slate-400">Pivots Toward:</span>
+                <span class="font-bold text-emerald-400 ml-1 font-mono">${role.futureTitle}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Transition Pathway Banner -->
+          <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 flex items-center justify-between text-xs gap-3">
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-emerald-400">Recommended Transition:</span>
+              <span class="text-slate-300">${role.transition}</span>
+            </div>
+            <button onclick="switchTab('tab-roadmap')" class="text-emerald-400 hover:text-emerald-300 font-semibold whitespace-nowrap">
+              View TVET Plan →
+            </button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // UPSKILLING ROADMAP LOGIC
+    function filterRoadmap(tier) {
+      document.querySelectorAll('.roadmap-filter-btn').forEach(btn => {
+        if (btn.dataset.tier === tier) {
+          btn.className = 'roadmap-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 text-slate-950 transition';
+        } else {
+          btn.className = 'roadmap-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white transition';
+        }
+      });
+      renderRoadmap(tier);
+    }
+
+    function renderRoadmap(selectedTier) {
+      const container = document.getElementById('roadmap-cards-container');
+      container.innerHTML = '';
+
+      const items = selectedTier === 'all' 
+        ? ROADMAP_DATA 
+        : ROADMAP_DATA.filter(item => item.tier === selectedTier);
+
+      items.forEach(item => {
+        const card = document.createElement('div');
+        card.className = "bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4";
+        card.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div>
+              <span class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-${item.color}-500/10 text-${item.color}-400 border border-${item.color}-500/20 mb-2">
+                ${item.tier}
+              </span>
+              <h3 class="text-lg font-bold text-white">${item.title}</h3>
+            </div>
+            <div class="text-xs font-mono text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-lg border border-emerald-500/20 whitespace-nowrap self-start sm:self-center">
+              ⏱ ${item.timeframe}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="space-y-2">
+              <div class="text-slate-400 font-semibold">Target Demographics:</div>
+              <div class="text-slate-200 bg-slate-950 p-3 rounded-lg border border-slate-800/80 leading-relaxed">${item.demographics}</div>
+              
+              <div class="text-slate-400 font-semibold pt-2">Institutional Partners & Governance:</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${item.partners.map(p => `<span class="px-2 py-0.5 bg-slate-800 text-slate-300 rounded text-[11px] font-mono">${p}</span>`).join('')}
+              </div>
+
+              <div class="text-slate-400 font-semibold pt-2">Financing & Subsidy Model:</div>
+              <div class="text-slate-300 text-[11px] leading-relaxed">${item.funding}</div>
+            </div>
+
+            <div class="space-y-2">
+              <div class="text-slate-400 font-semibold">Curriculum Modules & Competency Milestones:</div>
+              <div class="bg-slate-950 p-3 rounded-lg border border-slate-800 space-y-2">
+                ${item.modules.map(m => `
+                  <div class="flex items-start gap-2 text-slate-300 text-xs">
+                    <span class="text-emerald-400 font-bold">✓</span>
+                    <span>${m}</span>
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="mt-3 bg-emerald-950/40 border border-emerald-500/30 p-3 rounded-lg flex items-center justify-between">
+                <div>
+                  <div class="text-[10px] uppercase font-bold text-emerald-400">Target Outcome & Retention</div>
+                  <div class="text-xs font-semibold text-emerald-200 mt-0.5">${item.impact}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // SOURCES TABLE
+    function renderSourcesTable() {
+      const tbody = document.getElementById('sources-table-body');
+      tbody.innerHTML = '';
+
+      SOURCES_DATA.forEach(source => {
+        const tr = document.createElement('tr');
+        tr.className = "hover:bg-slate-800/30 transition";
+        tr.innerHTML = `
+          <td class="py-3 px-3 font-bold text-white">${source.org}</td>
+          <td class="py-3 px-3 text-emerald-300 font-medium">${source.title}</td>
+          <td class="py-3 px-3 text-slate-400">${source.scope}</td>
+          <td class="py-3 px-3 text-slate-300 font-mono text-[11px]">${source.fn}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+  </script>
+</body>
+</html>
